@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>404 · perdido no espaço · Caíque Gomes</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="/portfolio/favicon.svg">
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#F4F2EC;font-family:ui-monospace,Menlo,monospace}
+  body{display:grid;place-items:center;overflow:hidden}
+  canvas{position:fixed;inset:0;width:100%;height:100%}
+  main{position:relative;text-align:center;padding:24px}
+  h1{margin:0;font:800 clamp(80px,18vw,220px)/0.9 system-ui,sans-serif;letter-spacing:-0.06em;background:linear-gradient(120deg,#FF6A1A,#FF3D7F,#8F7CFF);-webkit-background-clip:text;background-clip:text;color:transparent}
+  p{color:#CFCCC6;font-size:15px;margin:18px 0 26px}
+  a{display:inline-block;padding:14px 22px;border-radius:999px;background:#F4F2EC;color:#000;text-decoration:none;font:600 15px system-ui,sans-serif}
+  a:hover{background:#FF6A1A}
+</style>
+</head>
+<body>
+<canvas id="s" aria-hidden="true"></canvas>
+<main>
+  <h1>404</h1>
+  <p>Este planeta não existe nesta galáxia. · This planet doesn't exist in this galaxy.</p>
+  <a href="/portfolio/">← Voltar ao universo</a>
+</main>
+<script>
+  const c=document.getElementById('s'),x=c.getContext('2d');let W,H,S=[];
+  function r(){W=c.width=innerWidth;H=c.height=innerHeight;S=Array.from({length:260},()=>({x:Math.random()*W-W/2,y:Math.random()*H-H/2,z:Math.random()*W}))}
+  r();addEventListener('resize',r);
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  (function f(){x.fillStyle='rgba(0,0,0,.35)';x.fillRect(0,0,W,H);S.forEach(s=>{if(!still){s.z-=2;if(s.z<1)s.z=W}const k=128/s.z,px=s.x*k+W/2,py=s.y*k+H/2,sz=(1-s.z/W)*2.4;x.fillStyle='#F4F2EC';x.fillRect(px,py,sz,sz)});requestAnimationFrame(f)})();
+</script>
+</body>
+</html>

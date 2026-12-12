@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://caiquegomesdev.github.io/portfolio/sitemap.xml
